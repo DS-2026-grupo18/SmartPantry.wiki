@@ -8,8 +8,10 @@
 ---
 
 # Diagrama conceptual de clases
+
+```mermaid
 classDiagram
-    %% AGGREGATE 1: USER
+
     namespace UserAggregate {
         class User {
             <<AggregateRoot>>
@@ -19,13 +21,12 @@ classDiagram
         }
         class UserPreference {
             <<ValueObject>>
-            +List~string~ AllergenosVigilados
+            +string[] AllergenosVigilados
             +int UmbralVencimientoDias
             +bool MostrarAlertas
         }
     }
 
-    %% AGGREGATE 2: PRODUCT
     namespace ProductAggregate {
         class Product {
             <<AggregateRoot>>
@@ -45,7 +46,6 @@ classDiagram
         }
     }
 
-    %% AGGREGATE 3: PANTRY
     namespace PantryAggregate {
         class Pantry {
             <<AggregateRoot>>
@@ -69,7 +69,6 @@ classDiagram
         }
     }
 
-    %% SERVICIOS Y REPOSITORIOS (Sin métodos, atributos ni dependencias)
     class UserPreferenceAppService {
         <<ApplicationService>>
     }
@@ -92,7 +91,6 @@ classDiagram
         <<Repository>>
     }
 
-    %% RELACIONES CONCEPTUALES DEL DOMINIO
     User "1" *-- "1" UserPreference
     Product "1" *-- "0..*" Ingredient
     Product "1" *-- "0..*" Allergen
@@ -100,6 +98,7 @@ classDiagram
     PantryItem "1" *-- "1" Quantity
     PantryItem "1" *-- "0..1" ItemNote
     PantryItem "1" --> "1" Product : referencia
+```
 
 ---
 
