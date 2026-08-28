@@ -13,3 +13,6 @@ A nivel interno el sistema mantiene una separación lógica bien marcada en dist
 **Ventaja principal:** este enfoque nos reduce muchísimo la complejidad a la hora de desarrollar, probar y desplegar la aplicación durante lo que dura la cursada.
 
 **Riesgo principal:** Tenemos que tener mucho cuidado con el acoplamiento interno. Si no respetamos que responsabilidad tiene cada capa, el código se puede enredar bastante.
+
+## Diagrama UML de Componentes
+<img width="733" height="751" alt="image" src="https://github.com/user-attachments/assets/bb92eaa9-aaa4-49cf-9abf-e14b0a079ee5" />
