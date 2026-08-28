@@ -1,1 +1,17 @@
-.
+# Arquitectura y despliegue
+
+## Arquitectura adoptada
+Para este proyecto adoptamos una arquitectura de monolito en capas, basándonos en la estructura ABP Application (Layered). 
+
+Vamos a trabajar con un único backend que se despliega todo junto, usando un solo repositorio de código y un mismo pipeline
+
+A nivel interno el sistema mantiene una separación lógica bien marcada en distintas capas:
+* **Presentación:** La interfaz con la que interactúa el usuario la implementamos en Angular.
+* **HttpApi/Host:** Es la parte que se encarga de exponer la API para que se conecte el frontend y de inicializar la aplicación.
+* **Aplicación:** Esta capa es la responsable de coordinar los distintos casos de uso de nuestro sistema.
+* **Dominio:** Aca es donde esta el modelo conceptual y todas las reglas de negocio.
+* **Infraestructura:** Usamos EntityFrameworkCore para resolver toda la persistencia y comunicación con la base de datos.
+
+**Ventaja principal:** este enfoque nos reduce muchísimo la complejidad a la hora de desarrollar, probar y desplegar la aplicación durante lo que dura la cursada.
+
+**Riesgo principal:** Tenemos que tener mucho cuidado con el acoplamiento interno. Si no respetamos que responsabilidad tiene cada capa, el código se puede enredar bastante.
