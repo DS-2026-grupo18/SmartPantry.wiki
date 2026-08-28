@@ -14,5 +14,11 @@ A nivel interno el sistema mantiene una separación lógica bien marcada en dist
 
 **Riesgo principal:** Tenemos que tener mucho cuidado con el acoplamiento interno. Si no respetamos que responsabilidad tiene cada capa, el código se puede enredar bastante.
 
+
 ## Diagrama UML de Componentes
 <img width="733" height="751" alt="image" src="https://github.com/user-attachments/assets/bb92eaa9-aaa4-49cf-9abf-e14b0a079ee5" />
+
+
+## Diagrama UML de despliegue
+<img width="776" height="612" alt="image" src="https://github.com/user-attachments/assets/42688b06-ff37-4a1b-97b9-7055b3316393" />
+
