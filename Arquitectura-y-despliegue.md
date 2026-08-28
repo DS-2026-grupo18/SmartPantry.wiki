@@ -1,5 +1,3 @@
-# Arquitectura y despliegue
-
 ## Arquitectura adoptada
 Para este proyecto adoptamos una arquitectura de monolito en capas, basándonos en la estructura ABP Application (Layered). 
 
