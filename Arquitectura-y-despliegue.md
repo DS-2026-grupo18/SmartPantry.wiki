@@ -18,11 +18,7 @@ A nivel interno el sistema mantiene una separación lógica bien marcada en dist
 ## Diagrama UML de Componentes
 <img width="733" height="751" alt="image" src="https://github.com/user-attachments/assets/bb92eaa9-aaa4-49cf-9abf-e14b0a079ee5" />
 
-
-## Diagrama UML de despliegue
-<img width="776" height="612" alt="image" src="https://github.com/user-attachments/assets/42688b06-ff37-4a1b-97b9-7055b3316393" />
-
-## archivo editable
+## Archivo editable
 @startuml
 skinparam componentStyle rectangle
 
@@ -51,6 +47,34 @@ iprovider --> off : consume API
 efcore --> db : consultas SQL
 
 @enduml
+
+## Diagrama UML de despliegue
+<img width="776" height="612" alt="image" src="https://github.com/user-attachments/assets/42688b06-ff37-4a1b-97b9-7055b3316393" />
+
+## Archivo editable 
+@startuml
+skinparam componentStyle rectangle
+
+node "Dispositivo del usuario" as cliente {
+  [Navegador (Angular)] as angular
+}
+
+node "Servidor de aplicación\n(ASP.NET Core + ABP)" as server {
+  [Backend] as backend
+}
+
+node "Servidor de base de datos" as dbserver {
+  database "SQL Server" as db
+}
+
+cloud "Open Food Facts" as off
+
+cliente --> server : HTTPS
+server --> dbserver
+server --> off : HTTPS
+
+@enduml
+
 
 
 
