@@ -22,3 +22,35 @@ A nivel interno el sistema mantiene una separación lógica bien marcada en dist
 ## Diagrama UML de despliegue
 <img width="776" height="612" alt="image" src="https://github.com/user-attachments/assets/42688b06-ff37-4a1b-97b9-7055b3316393" />
 
+## archivo editable
+@startuml
+skinparam componentStyle rectangle
+
+package "Cliente" {
+  [Angular] as angular
+}
+
+package "Backend" {
+  [HttpApi/Host] as api
+  [Application] as app
+  [Domain] as domain
+  [EntityFrameworkCore] as efcore
+  [IProductProvider] as iprovider
+}
+
+database "Base de Datos" as db
+
+cloud "Open Food Facts" as off
+
+angular --> api : HTTP/REST
+api --> app
+app --> domain
+app --> efcore
+app --> iprovider
+iprovider --> off : consume API
+efcore --> db : consultas SQL
+
+@enduml
+
+
+
